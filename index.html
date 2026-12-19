@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetroWeaver - Stage 3 Prototype</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #1C2733; background: #F3EEE3; margin: 0; padding: 16px; }
+    h1 { margin: 0 0 4px 0; }
+    .sub { margin: 0 0 14px 0; color: #5B6670; font-size: 14px; }
+    .layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+    svg { background: #FBF8F1; border: 1.5px solid #1C2733; max-width: 100%; height: auto; }
+    .panel { background: #FBF8F1; border: 1.5px solid #1C2733; padding: 14px; width: 300px; box-sizing: border-box; }
+    .panel h2 { margin: 0 0 10px 0; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: bold; }
+    select { display: block; width: 100%; margin-top: 4px; padding: 6px; font-size: 14px; }
+    button { padding: 8px 12px; background: #1C2733; color: #FBF8F1; border: 0; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    #result { margin-top: 14px; font-size: 14px; }
+    .big { font-size: 34px; font-weight: bold; margin: 6px 0; }
+    ol { padding-left: 18px; }
+    .small { font-size: 12px; color: #5B6670; }
+    .legend span { display: inline-block; margin-right: 12px; font-size: 12px; }
+    .legend i { display: inline-block; width: 22px; height: 6px; margin-right: 4px; vertical-align: middle; }
+    .note { font-size: 12px; color: #5B6670; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>MetroWeaver</h1>
+  <p class="sub">Stage 3: low-fidelity working prototype (sample lines, real positions of 22 areas)</p>
+
+  <div class="layout">
+    <svg id="map" width="600" height="600" viewBox="0 0 600 600"></svg>
+
+    <div class="panel">
+      <h2>Route search</h2>
+      <label>From <select id="fromSelect"></select></label>
+      <label>To <select id="toSelect"></select></label>
+      <button id="resetBtn">Reset station positions</button>
+
+      <div id="result"></div>
+
+      <p class="legend">
+        <span><i style="background:#D6322E"></i>Red</span>
+        <span><i style="background:#1F5FA8"></i>Blue</span>
+        <span><i style="background:#2E8B57"></i>Green</span>
+        <span><i style="background:#F2A104"></i>Route</span>
+      </p>
+      <p class="note">Try this: drag any station that is on a line (white dots). The lines move and the route time recalculates. Grey dots are areas with no metro line yet. Lines and times are sample data.</p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
