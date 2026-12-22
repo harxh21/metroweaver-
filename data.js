@@ -5,7 +5,10 @@ const CITY = {
     widthKm: 13.9,
     heightKm: 13.2,
     speedKmph: 32,
-    transferPenaltyMin: 5
+    transferPenaltyMin: 5,
+    walkRadiusKm: 1,
+    budgetKm: 45,
+    crossingMultiplier: 2
   },
 
   areas: [
@@ -37,5 +40,15 @@ const CITY = {
     { id: "red",   name: "Red line",   color: "#D6322E", stations: ["arnala", "agashi", "virar", "nalasopara", "vasairoad", "naigaon"] },
     { id: "blue",  name: "Blue line",  color: "#1F5FA8", stations: ["pelhar", "waliv", "evershine", "achole", "nalasopara", "nirmal", "bhuigaon"] },
     { id: "green", name: "Green line", color: "#2E8B57", stations: ["sativali", "golani", "vasairoad", "manickpur", "vasaiwest"] }
+  ],
+
+  barriers: [
+    {
+      id: "railway",
+      name: "Western Railway (schematic)",
+      type: "railway",
+      userDrawn: false,
+      points: [[0.49, 0.13], [0.54, 0.44], [0.64, 0.74], [0.74, 1.00]]
+    }
   ]
 };

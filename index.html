@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MetroWeaver - Stage 3 Prototype</title>
+  <title>MetroWeaver</title>
   <style>
     body { font-family: Arial, sans-serif; color: #1C2733; background: #F3EEE3; margin: 0; padding: 16px; }
     h1 { margin: 0 0 4px 0; }
     .sub { margin: 0 0 14px 0; color: #5B6670; font-size: 14px; }
     .layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
     svg { background: #FBF8F1; border: 1.5px solid #1C2733; max-width: 100%; height: auto; }
-    .panel { background: #FBF8F1; border: 1.5px solid #1C2733; padding: 14px; width: 300px; box-sizing: border-box; }
+    .panel { background: #FBF8F1; border: 1.5px solid #1C2733; padding: 14px; width: 320px; box-sizing: border-box; }
     .panel h2 { margin: 0 0 10px 0; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
     label { display: block; margin-bottom: 10px; font-size: 13px; font-weight: bold; }
     select { display: block; width: 100%; margin-top: 4px; padding: 6px; font-size: 14px; }
@@ -21,17 +21,71 @@
     .small { font-size: 12px; color: #5B6670; }
     .legend span { display: inline-block; margin-right: 12px; font-size: 12px; }
     .legend i { display: inline-block; width: 22px; height: 6px; margin-right: 4px; vertical-align: middle; }
+    .metric { display: flex; justify-content: space-between; font-size: 13px; margin: 6px 0; }
+    .metric b { font-size: 15px; }
+    .bar { height: 10px; background: #E3DCCB; border: 1px solid #1C2733; margin: 4px 0 8px 0; }
+    .fill { height: 100%; background: #1C2733; }
+    .fill.over { background: #D6322E; }
+    .warn { color: #D6322E; font-size: 12px; font-weight: bold; margin: 4px 0; }
+    .slider { margin: 8px 0 12px 0; }
+    .slider input { width: 100%; }
+    hr { border: 0; border-top: 1px solid #1C2733; margin: 14px 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    button.secondary { background: #FBF8F1; color: #1C2733; border: 1.5px solid #1C2733; }
+    ul { padding-left: 18px; margin: 6px 0; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    table.cmp th, table.cmp td { border: 1px solid #1C2733; padding: 4px 6px; text-align: left; }
+    table.cmp td.better { background: #E3F1E7; font-weight: bold; }
+    textarea { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px; font-size: 13px; font-family: Arial, sans-serif; }
+    button:disabled { opacity: 0.4; cursor: default; }
     .note { font-size: 12px; color: #5B6670; margin-top: 12px; }
   </style>
 </head>
 <body>
   <h1>MetroWeaver</h1>
-  <p class="sub">Stage 3: low-fidelity working prototype (sample lines, real positions of 22 areas)</p>
+  <p class="sub">Stage 4: core features (sample lines, real positions of 22 areas)</p>
 
   <div class="layout">
     <svg id="map" width="600" height="600" viewBox="0 0 600 600"></svg>
 
     <div class="panel">
+      <h2>Network metrics</h2>
+      <div class="slider">
+        <label>Track budget: <span id="budgetLabel"></span>
+          <input type="range" id="budgetSlider" min="10" max="80" step="1" value="45">
+        </label>
+      </div>
+      <div id="metrics"></div>
+      <hr>
+      <h2>Barriers</h2>
+      <label>Type
+        <select id="barrierType">
+          <option value="river">River</option>
+          <option value="highway">Highway</option>
+          <option value="railway">Railway</option>
+        </select>
+      </label>
+      <div class="buttons">
+        <button id="drawBtn">Draw barrier</button>
+        <button id="doneBtn" class="secondary">Done</button>
+        <button id="undoBtn" class="secondary">Undo point</button>
+        <button id="clearBtn" class="secondary">Clear drawn</button>
+      </div>
+      <p id="drawHint" class="small"></p>
+      <ul id="barrierList" class="small"></ul>
+      <hr>
+      <h2>Layouts</h2>
+      <div class="buttons">
+        <button id="saveA">Save as A</button>
+        <button id="saveB">Save as B</button>
+        <button id="loadA" class="secondary">Load A</button>
+        <button id="loadB" class="secondary">Load B</button>
+      </div>
+      <div id="compareBox"></div>
+      <label>Which layout is better and why?
+        <textarea id="verdictBox" rows="3" placeholder="Write your own reasoning here"></textarea>
+      </label>
+      <hr>
       <h2>Route search</h2>
       <label>From <select id="fromSelect"></select></label>
       <label>To <select id="toSelect"></select></label>
@@ -51,5 +105,6 @@
 
   <script src="data.js"></script>
   <script src="map.js"></script>
+  <script src="layouts.js"></script>
 </body>
 </html>
