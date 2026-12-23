@@ -57,6 +57,14 @@
       </div>
       <div id="metrics"></div>
       <hr>
+      <h2>Auto designer</h2>
+      <p class="small">Builds 3 lines within the track budget. It avoids barrier crossings because they cost extra.</p>
+      <div class="buttons">
+        <button id="designBtn">Auto-design 3 lines</button>
+        <button id="restoreBtn" class="secondary">Restore sample lines</button>
+      </div>
+      <div id="designSummary"></div>
+      <hr>
       <h2>Barriers</h2>
       <label>Type
         <select id="barrierType">
@@ -105,6 +113,7 @@
 
   <script src="data.js"></script>
   <script src="map.js"></script>
+  <script src="designer.js"></script>
   <script src="layouts.js"></script>
 </body>
 </html>

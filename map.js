@@ -18,10 +18,17 @@ CITY.areas.forEach(function (area) {
   area.startY = area.y;
   area.onLine = false;
 });
-CITY.lines.forEach(function (line) {
-  lineById[line.id] = line;
-  line.stations.forEach(function (id) { byId[id].onLine = true; });
-});
+
+function markLines() {
+  CITY.areas.forEach(function (area) { area.onLine = false; });
+  Object.keys(lineById).forEach(function (id) { delete lineById[id]; });
+  CITY.lines.forEach(function (line) {
+    lineById[line.id] = line;
+    line.stations.forEach(function (id) { byId[id].onLine = true; });
+  });
+}
+
+markLines();
 
 function distanceKm(a, b) {
   const dx = (a.x - b.x) * CITY.settings.widthKm;
@@ -290,16 +297,21 @@ gDraft.style.pointerEvents = "none";
 gMarks.style.pointerEvents = "none";
 
 const lineSegments = [];
-CITY.lines.forEach(function (line) {
-  for (let i = 0; i < line.stations.length - 1; i++) {
-    const el = document.createElementNS(SVG_NS, "line");
-    el.setAttribute("stroke", line.color);
-    el.setAttribute("stroke-width", 6);
-    el.setAttribute("stroke-linecap", "round");
-    gLines.appendChild(el);
-    lineSegments.push({ el: el, a: byId[line.stations[i]], b: byId[line.stations[i + 1]] });
-  }
-});
+
+function rebuildLineSegments() {
+  while (gLines.firstChild) gLines.removeChild(gLines.firstChild);
+  lineSegments.length = 0;
+  CITY.lines.forEach(function (line) {
+    for (let i = 0; i < line.stations.length - 1; i++) {
+      const el = document.createElementNS(SVG_NS, "line");
+      el.setAttribute("stroke", line.color);
+      el.setAttribute("stroke-width", 6);
+      el.setAttribute("stroke-linecap", "round");
+      gLines.appendChild(el);
+      lineSegments.push({ el: el, a: byId[line.stations[i]], b: byId[line.stations[i + 1]] });
+    }
+  });
+}
 
 function updateLines() {
   lineSegments.forEach(function (s) {
@@ -324,17 +336,20 @@ function moveElements(area) {
   area.labelEl.setAttribute("y", py + 4);
 }
 
+function styleDot(area) {
+  area.dotEl.setAttribute("r", area.onLine ? 8 : 5);
+  area.dotEl.setAttribute("fill", area.onLine ? "white" : "#9aa0a6");
+  area.dotEl.style.cursor = area.onLine ? "grab" : "default";
+  area.labelEl.setAttribute("font-weight", area.onLine ? "bold" : "normal");
+}
+
 CITY.areas.forEach(function (area) {
   const dot = document.createElementNS(SVG_NS, "circle");
-  dot.setAttribute("r", area.onLine ? 8 : 5);
-  dot.setAttribute("fill", area.onLine ? "white" : "#9aa0a6");
   dot.setAttribute("stroke", "#1C2733");
   dot.setAttribute("stroke-width", 2);
-  dot.style.cursor = area.onLine ? "grab" : "default";
 
   const label = document.createElementNS(SVG_NS, "text");
   label.setAttribute("font-size", 11);
-  label.setAttribute("font-weight", area.onLine ? "bold" : "normal");
   label.setAttribute("fill", "#1C2733");
   label.style.pointerEvents = "none";
   label.textContent = area.name;
@@ -343,15 +358,14 @@ CITY.areas.forEach(function (area) {
   area.labelEl = label;
   gDots.appendChild(dot);
   gDots.appendChild(label);
+  styleDot(area);
   moveElements(area);
 
-  if (area.onLine) {
-    dot.addEventListener("mousedown", function (event) {
-      if (drawing !== null) return;
-      dragging = area;
-      event.preventDefault();
-    });
-  }
+  dot.addEventListener("mousedown", function (event) {
+    if (!area.onLine || drawing !== null) return;
+    dragging = area;
+    event.preventDefault();
+  });
 });
 
 let dragging = null;
@@ -517,13 +531,27 @@ const metricsBox = document.getElementById("metrics");
 const budgetSlider = document.getElementById("budgetSlider");
 const budgetLabel = document.getElementById("budgetLabel");
 
-CITY.areas.forEach(function (area) {
-  const text = area.onLine ? area.name : area.name + " (not on a line)";
-  fromSelect.add(new Option(text, area.id));
-  toSelect.add(new Option(text, area.id));
-});
-fromSelect.value = "virar";
-toSelect.value = "naigaon";
+function fillSelects() {
+  const fromValue = fromSelect.value || "virar";
+  const toValue = toSelect.value || "naigaon";
+  fromSelect.innerHTML = "";
+  toSelect.innerHTML = "";
+  CITY.areas.forEach(function (area) {
+    const text = area.onLine ? area.name : area.name + " (not on a line)";
+    fromSelect.add(new Option(text, area.id));
+    toSelect.add(new Option(text, area.id));
+  });
+  fromSelect.value = fromValue;
+  toSelect.value = toValue;
+}
+
+function rebuildNetwork() {
+  markLines();
+  rebuildLineSegments();
+  CITY.areas.forEach(styleDot);
+  fillSelects();
+  refreshAll();
+}
 
 budgetSlider.value = CITY.settings.budgetKm;
 budgetLabel.textContent = CITY.settings.budgetKm + " km";
@@ -661,4 +689,4 @@ resetBtn.addEventListener("click", function () {
 
 drawBarriers();
 showBarrierPanel();
-refreshAll();
+rebuildNetwork();

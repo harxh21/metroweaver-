@@ -28,6 +28,9 @@ function takeSnapshot() {
   return {
     savedAt: new Date().toLocaleTimeString(),
     positions: positions,
+    lines: CITY.lines.map(function (line) {
+      return { id: line.id, name: line.name, color: line.color, stations: line.stations.slice() };
+    }),
     barriers: drawn,
     budgetKm: CITY.settings.budgetKm,
     metrics: {
@@ -95,13 +98,19 @@ function loadLayout(key) {
       };
     }));
 
+  if (layout.lines) {
+    CITY.lines = layout.lines.map(function (line) {
+      return { id: line.id, name: line.name, color: line.color, stations: line.stations.slice() };
+    });
+  }
+
   CITY.settings.budgetKm = layout.budgetKm;
   budgetSlider.value = layout.budgetKm;
   budgetLabel.textContent = layout.budgetKm + " km";
 
   drawBarriers();
   showBarrierPanel();
-  refreshAll();
+  rebuildNetwork();
 }
 
 function fmtMinutes(v) { return v === null ? "-" : Math.round(v) + " min"; }
