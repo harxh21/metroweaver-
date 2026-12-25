@@ -1,4 +1,4 @@
-const STORAGE_KEY = "metroweaver.layouts.v1";
+const STORAGE_KEY = "metroweaver.layouts.v2";
 const layouts = { A: null, B: null };
 
 const saveABtn = document.getElementById("saveA");
@@ -34,6 +34,7 @@ function takeSnapshot() {
     barriers: drawn,
     budgetKm: CITY.settings.budgetKm,
     metrics: {
+      score: designScoreLines(CITY.lines),
       trackCost: m.trackKm,
       budgetKm: m.budgetKm,
       avgMinutes: m.avgMinutes,
@@ -118,6 +119,7 @@ function fmtTransfers(v) { return v === null ? "-" : v.toFixed(1); }
 
 function compareRows(a, b) {
   return [
+    { label: "Overall score", a: a.score, b: b.score, show: function (v) { return v.toFixed(1); }, better: "lower" },
     { label: "Track cost", a: a.trackCost, b: b.trackCost, show: function (v) { return v.toFixed(1) + " km"; }, better: "lower" },
     { label: "Average travel time", a: a.avgMinutes, b: b.avgMinutes, show: fmtMinutes, better: "lower" },
     { label: "Average transfers", a: a.avgTransfers, b: b.avgTransfers, show: fmtTransfers, better: "lower" },

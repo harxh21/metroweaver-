@@ -38,12 +38,13 @@
     table.cmp td.better { background: #E3F1E7; font-weight: bold; }
     textarea { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px; font-size: 13px; font-family: Arial, sans-serif; }
     button:disabled { opacity: 0.4; cursor: default; }
+    input[type=text] { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px; font-size: 13px; }
     .note { font-size: 12px; color: #5B6670; margin-top: 12px; }
   </style>
 </head>
 <body>
   <h1>MetroWeaver</h1>
-  <p class="sub">Stage 4: core features (sample lines, real positions of 22 areas)</p>
+  <p class="sub">Interactive metro network designer (real positions of 22 areas, sample lines to start)</p>
 
   <div class="layout">
     <svg id="map" width="600" height="600" viewBox="0 0 600 600"></svg>
@@ -64,6 +65,17 @@
         <button id="restoreBtn" class="secondary">Restore sample lines</button>
       </div>
       <div id="designSummary"></div>
+      <hr>
+      <h2>Your own lines</h2>
+      <p class="small">Type the stations of each line in order, separated by commas. Leave a line empty to skip it.</p>
+      <label>Line 1 <input type="text" id="manual1" placeholder="Virar station, Nalasopara station, Vasai Road station"></label>
+      <label>Line 2 <input type="text" id="manual2" placeholder="Pelhar, Waliv, Evershine City, Achole"></label>
+      <label>Line 3 <input type="text" id="manual3" placeholder="Sativali, Golani Naka, Vasai Road station"></label>
+      <div class="buttons">
+        <button id="applyBtn">Apply my lines</button>
+        <button id="compareBtn" class="secondary">Compare with designer</button>
+      </div>
+      <div id="manualMessage"></div>
       <hr>
       <h2>Barriers</h2>
       <label>Type
@@ -107,7 +119,7 @@
         <span><i style="background:#2E8B57"></i>Green</span>
         <span><i style="background:#F2A104"></i>Route</span>
       </p>
-      <p class="note">Try this: drag any station that is on a line (white dots). The lines move and the route time recalculates. Grey dots are areas with no metro line yet. Lines and times are sample data.</p>
+      <p class="note">Try this: drag any station that is on a line (white dots). The lines move and the route time recalculates. Grey dots are areas with no metro line yet. Lines and times are sample data. Dot size is a rough estimate of how big each area is (1 to 5), not census data.</p>
     </div>
   </div>
 
@@ -115,5 +127,6 @@
   <script src="map.js"></script>
   <script src="designer.js"></script>
   <script src="layouts.js"></script>
+  <script src="manual.js"></script>
 </body>
 </html>

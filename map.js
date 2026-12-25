@@ -229,7 +229,19 @@ function tripsFrom(graph, stationId) {
 }
 
 function areaWeight(area) {
-  return area.population > 0 ? area.population : 1;
+  if (area.population > 0) return area.population;
+  if (area.weight > 0) return area.weight;
+  return 1;
+}
+
+function weightNote() {
+  if (CITY.areas.some(function (a) { return a.population > 0; })) {
+    return "Areas are weighted by population.";
+  }
+  if (CITY.areas.some(function (a) { return a.weight > 0; })) {
+    return "Areas are weighted by a rough relative-size estimate (1 to 5), not census data.";
+  }
+  return "Population data is not added yet, so every area counts equally.";
 }
 
 function computeMetrics() {
@@ -337,7 +349,8 @@ function moveElements(area) {
 }
 
 function styleDot(area) {
-  area.dotEl.setAttribute("r", area.onLine ? 8 : 5);
+  const size = area.weight > 0 ? area.weight : 3;
+  area.dotEl.setAttribute("r", area.onLine ? 5.5 + size : 3.5 + 1.5 * size);
   area.dotEl.setAttribute("fill", area.onLine ? "white" : "#9aa0a6");
   area.dotEl.style.cursor = area.onLine ? "grab" : "default";
   area.labelEl.setAttribute("font-weight", area.onLine ? "bold" : "normal");
@@ -589,9 +602,7 @@ function showMetrics() {
     html += "<p class='small'><b>Unserved areas (" + m.unserved.length + "):</b> " +
             m.unserved.map(function (a) { return a.name; }).join(", ") + "</p>";
   }
-  html += "<p class='small'>" + (m.usesPopulation
-    ? "Averages are weighted by population."
-    : "Population data is not added yet, so every area counts equally.") + "</p>";
+  html += "<p class='small'>" + weightNote() + " Dot size shows the same estimate.</p>";
   html += "<p class='small'>An area is served if it is a station or within " + CITY.settings.walkRadiusKm +
           " km of one. Times are station to station.</p>";
   if (m.unreachablePairs > 0) {

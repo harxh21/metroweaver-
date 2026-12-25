@@ -328,9 +328,7 @@ function runDesigner() {
   }
   html += "<p class='small'>Score = average trip time over all pairs of areas. A pair with no metro service counts as " +
           DESIGNER.noMetroMinutes + " minutes (an assumption), so covering more areas lowers the score. " +
-          (CITY.areas.some(function (a) { return a.population > 0; })
-            ? "Areas are weighted by population."
-            : "Population data is not added yet, so every area counts equally.") + "</p>";
+          weightNote() + "</p>";
   designSummary.innerHTML = html;
 }
 
